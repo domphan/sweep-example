@@ -1,0 +1,22 @@
+program: train.py
+method: grid
+metric:
+  name: val/accuracy
+  goal: maximize
+
+# 5 x 5 x 4 x 2 = 200 runs
+parameters:
+  learning_rate:
+    values: [0.0001, 0.0005, 0.001, 0.005, 0.01]
+
+  batch_size:
+    values: [16, 32, 64, 128, 256]
+
+  hidden_size:
+    values: [64, 128, 256, 512]
+
+  dropout:
+    values: [0.2, 0.4]
+
+  epochs:
+    value: 10
